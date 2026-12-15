@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>HACCP Plan &amp; CCP Monitoring Logbook &mdash; the plan is yours, the records are provable &middot; Open MSME</title>
+<meta name="description" content="Free offline app for packaged-food, dairy, meat, catering and cloud-kitchen units: structure your HACCP plan, record daily CCP monitoring in an append-only hash-chained log, and print an auditor-ready report for any date range. Ships no critical limits. A missing reading is a monitoring failure, never a blank.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="HACCP Plan &amp; CCP Monitoring Logbook &mdash; Open MSME">
+<meta property="og:description" content="A monitoring slot with no reading is a monitoring failure, stamped and counted exactly like a reading that went out of limit. The app ships no critical limits: your food-safety supervisor enters each one with the source it rests on.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">HACCP logbook</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Food &middot; India + Philippines</div>
+      <h1>A CCP log where a missing reading cannot look like a clean one</h1>
+      <p class="lede">Structure your HACCP plan &mdash; process steps, hazards, critical control points, the limits <strong>your</strong> food-safety supervisor validated &mdash; then record the daily monitoring on a phone, in an <strong>append-only, hash-chained</strong> log, and print an auditor-ready report for any date range. A monitoring slot nobody filled in is stamped <strong>NOT RECORDED</strong> and counted as a monitoring failure, in the same colour and at the same severity as a reading that went out of limit.</p>
+      <div class="who">
+        <span class="pill">Packaged food, dairy, meat, catering, cloud kitchens</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account, no network calls</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <div class="note">
+          <p><strong>This app does not produce a validated HACCP plan, and says so on every screen and every printed page.</strong> It structures and records what your food-safety supervisor determined. It does not perform hazard analysis, it does not decide critical control points, it does not validate any critical limit, and it does not make anyone compliant with FSSAI, FDA Philippines or any other authority. Hazard analysis, CCP determination and limit validation are the work of a competent person, and the person who typed them in is the person responsible for them.</p>
+        </div>
+
+        <h2>It ships no critical limits. Not one.</h2>
+        <p>A cooking core temperature, a cold-holding ceiling, a receiving temperature, a pH, a water activity, a sanitiser concentration &mdash; each one depends on your product, your recipe, your pack format, your process and your equipment. Establishing one is <em>validation</em>, and validation is what HACCP means: a competent person shows, with evidence, that the limit controls the hazard <em>in this process</em>. No software can do that.</p>
+        <p>So the app opens empty, and there is no example plan to copy. A figure this app had invented would look exactly as authoritative as one somebody validated &mdash; and that is how a pathogen survives a step everyone believed was controlled. The empty plan is the safe starting point, and the test suite fails the build if a temperature with a figure beside it ever appears in the source.</p>
+        <p>Every limit you enter carries, as stored fields that the app and the printed report both show:</p>
+        <ul>
+          <li><strong>the source</strong> it rests on &mdash; the validation study, the standard, the supplier specification, the written advice, in your own words;</li>
+          <li><strong>the competent person</strong> who established it, and the date;</li>
+          <li><strong>whether it has been confirmed</strong> in the app. Until it has, the plan and every report built from it are stamped <code>DRAFT</code>, and every alert about that CCP says the limit is unconfirmed.</li>
+        </ul>
+        <p>Changing a figure clears its confirmation, because a changed figure is a different limit. The best state the app will ever report is <code>RECORDED as determined by &lt;your supervisor&gt; &mdash; not validated by this app</code>. There is no word for &ldquo;approved&rdquo; anywhere in it.</p>
+
+        <h2>Five states, not two</h2>
+        <p>Every monitoring slot is in exactly one of five states, and the app keeps them apart everywhere &mdash; on the screen, in the stored record, in the hash, and on the printed page:</p>
+        <ul>
+          <li><strong>In limit</strong> &mdash; a reading was taken, in the right unit, and it is inside the limit it was judged against.</li>
+          <li><strong>OUT OF LIMIT</strong> &mdash; a deviation. It stays <strong>OPEN</strong> until a corrective action is recorded against it, saying what was done and what happened to the affected product.</li>
+          <li><strong>NOT RECORDED</strong> &mdash; the plan expected a reading in this slot and there is none, or an entry says explicitly that none was taken. <strong>A monitoring failure</strong>, carried at the same severity as a deviation, counted in every roll-up, and never a gap the eye slides over.</li>
+          <li><strong>NO LIMIT SET</strong> &mdash; the CCP has no complete critical limit, so nothing in this app can say whether the reading is acceptable. It is never shown as in limit, however good the number looks.</li>
+          <li><strong>CANNOT BE JUDGED</strong> &mdash; the reading is in a different unit from the limit. The app does not convert and will not guess; it refuses the comparison and asks for the reading again in the unit the limit was validated in.</li>
+        </ul>
+        <p>Every stamp carries its counts with it: <code>MONITORING FAILURES: 3 expected readings not recorded &middot; 14 expected readings: 10 in limit, 1 out of limit, 3 NOT RECORDED, 0 with no limit set, 0 that cannot be judged. 4 with no corrective action recorded. 1 logged late.</code> There is deliberately no form of that sentence that leaves the not-recorded count out.</p>
+
+        <h2>The boundary case is a stored decision, not an assumption</h2>
+        <p>&ldquo;At least 75&rdquo; and &ldquo;above 75&rdquo; are different limits, and only the person who validated yours knows which was validated. So the app asks, stores the answer per limit, prints it in words on every screen and every report &mdash; <code>A reading exactly on the boundary counts as IN LIMIT</code> or <code>&hellip; as OUT OF LIMIT</code> &mdash; and that flag is what the judging arithmetic actually uses. A reading landing exactly on a boundary is also marked as such whichever way it went.</p>
+        <p>Readings are held as exact integers in thousandths of their unit, never as binary floating point, and a reading finer than three decimal places is <strong>refused rather than rounded</strong>: 74.9996 against a limit of 75 must not quietly become 75.000 inside the record that is supposed to prove what was measured.</p>
+
+        <h2>Append-only, and tamper-evident for real</h2>
+        <p>A log entry is never edited and never deleted. There is no edit path and no delete path in the app. A mistake is corrected by a <strong>new entry that names the one it replaces and says what was wrong</strong>; both stay in the log, both keep their hashes, and the superseded one is marked as superseded wherever it is shown.</p>
+        <p>Each entry stores the <code>sha256</code> of the entry before it, and its own <code>sha256</code> over a length-prefixed canonical form that includes that link, both timestamps, the reading and its unit (an absent reading is hashed as <code>none</code>, so a missing reading cannot be turned into a measured one), the person, the note, the corrective action and a digest of the CCP and <strong>critical limit snapshot</strong> the reading was judged against. Because the limit is inside the hash, nobody can lower a limit afterwards to make a past deviation read as in-limit.</p>
+        <p>A verify operation re-walks the whole chain and <strong>names the entry where it breaks</strong>, and says whether it broke because an entry was altered or because one was removed, inserted or moved. The canonical form carries a version tag (<code>haccp-log-entry-v1</code>) stored on every entry, so adding a field in a later release will not make logs written before it verify as broken; an entry written under a form this build does not know is reported as <strong>cannot be verified by this build</strong> &mdash; never as broken, and never as intact.</p>
+
+        <div class="note">
+          <p><strong>What the chain does not catch, said plainly.</strong> Deleting entries from the <strong>end</strong> of the log leaves a chain that verifies perfectly, because nothing inside the log records how long it ought to be. The defence has to live outside the log: every printed report carries the entry count and the head hash at the moment it was printed, and Settings shows them for handing to your auditor or your customer. Once somebody else holds them, a log that is later shorter, or that hashes differently, is visibly not the same log.</p>
+          <p>The chain proves <strong>nothing about authorship</strong> &mdash; there is no key, so anyone with the app and the device could build a fresh log with a consistent chain &mdash; and nothing about <strong>truth</strong>. An intact chain over a reading somebody made up is an intact chain over a reading somebody made up. It protects the record, not the facts.</p>
+        </div>
+
+        <h2>Two clocks, kept apart</h2>
+        <p>Every entry carries two instants and they are not the same kind of thing. The <strong>recording time</strong> comes from the device clock, read inside the save path; no screen, no import and no test can supply one, so an entry cannot be back-dated. The <strong>monitoring time</strong> beside it is what the person <em>asserts</em> the reading was taken at, and this app cannot check it. When the gap between them passes a threshold the entry is stamped <code>LOGGED LATE</code> and the exact gap is printed &mdash; which is the most this app can honestly do about a reading written up hours after the fact.</p>
+        <p>That threshold is <strong>this tool's own working figure</strong> (60 minutes by default), editable in Settings, and labelled as such. It is not a rule from FSSAI, Codex or the FDA. Whatever it is set to, the exact gap is printed regardless, so the stamp is a convenience and the gap is the evidence.</p>
+
+        <h2>The printed report, and what its layout is</h2>
+        <p>One tap produces a self-contained HTML page for any date range &mdash; the plan as recorded, the daily log cards, the alerts, the chain block and the whole log entry by entry with its hashes &mdash; which you print to PDF from your browser's or your phone's own print dialog. It loads no stylesheet, script, font or image from anywhere, so it opens with no network at all. The app produces no PDF binary of its own and does not claim to.</p>
+        <div class="note">
+          <p><strong>The plan page and the log cards use this tool's own working layout.</strong> They are not a prescribed FSSAI or FDA Philippines form, and no field order, heading or code in them is taken from a published form. Check them against the record formats your authority currently requires before relying on them for an inspection or a filing. The layout lives in exactly one file (<code>lib/domain/report_document.dart</code>), so the screen and the paper cannot drift apart.</p>
+        </div>
+
+        <h2>The rules it is shaped by, named and not quoted</h2>
+        <p>Three real frameworks are <em>named</em> in the app, and nothing more. What is deliberately absent is any clause number, any temperature, any time, any limit and any penalty &mdash; because stating one wrongly would be worse than leaving it to you.</p>
+        <ul>
+          <li><strong>Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011</strong> (India) &mdash; asks for good hygiene and manufacturing practice and, for the categories it applies to, a documented food-safety management system with records an auditor can read. The Schedule has parts that apply to different kinds of business; read the part that applies to your licence category, in its current form.</li>
+          <li><strong>Codex Alimentarius General Principles of Food Hygiene (CXC 1-1969) and its HACCP annex</strong> &mdash; the seven HACCP principles, which are the structure the app's plan screens follow. Codex has been revised more than once; check the current revision.</li>
+          <li><strong>FDA Philippines good manufacturing practice and HACCP requirements</strong> &mdash; the app states no issuance number, no date and no list of establishments it binds. Record the issuance you are inspected against in Settings, from your own licence paperwork or the FDA.</li>
+        </ul>
+        <p>The seven principles are reproduced as a structural list only, and the app says, principle by principle, which screen records it &mdash; including principle 6 (verification), which it covers only partly and says so: calibration, product testing and internal audit happen outside this app.</p>
+
+        <h2>Worked example</h2>
+        <p>A supervisor adds a process step, records the hazards at it, marks it a CCP with her own reasoning and her name against it, and enters the limit her validation work established, with the study referenced and the boundary case chosen. She confirms it. The CCP gets two monitoring slots named the way her staff speak: <em>before service</em> and <em>closing</em>.</p>
+        <p>That evening the app shows two cards for the day. One reading was taken before service and is in limit. The closing slot is empty, so it reads <strong>NOT RECORDED &mdash; the plan expects a reading in this slot, so this is a monitoring failure</strong>, in the same red as a breach, with <code>OPEN: no corrective action has been recorded for this</code> under it. The day's stamp is <code>MONITORING FAILURES: 1 expected reading not recorded</code>, not &ldquo;1 of 2 fine&rdquo;.</p>
+        <p>The next morning the closing reading is written up from the paper sheet. It is stamped <code>LOGGED LATE by 14 h</code> with both times printed. A week later the auditor gets a report whose first page says it is not a validated plan, whose log cards show the late entry as late and the gap as a figure, and whose last page carries the entry count and the head hash the auditor can hold.</p>
+
+        <h2>Where the data is, and who can read it</h2>
+        <p>The plan and the log stay in the app's own storage on the device: the app's private preferences on Android and iOS, and the browser profile's <code>localStorage</code> for this origin on the web. The app makes no network calls of any kind. Anyone who can unlock the device, or who is signed in to that browser profile, can read the log. There is no copy anywhere else, so a lost device is a lost log: print a report for each period and keep it.</p>
+
+        <h2>Scope &mdash; what it does NOT do</h2>
+        <ul>
+          <li><strong>It does not write your HACCP plan.</strong> No template, no suggestion, no default, no example.</li>
+          <li><strong>It does not determine CCPs.</strong> There is no decision tree in it. You record your determination and who made it.</li>
+          <li><strong>It does not validate a critical limit</strong>, check one against anything, or know whether yours is right.</li>
+          <li><strong>It does not make you compliant</strong>, certified or audit-ready, and never uses those words about itself.</li>
+          <li><strong>It does not verify who anybody is.</strong> Names are typed in and printed as typed.</li>
+          <li><strong>It does not convert units</strong>, check calibration, read a probe, or test product.</li>
+          <li><strong>It does not sync between devices.</strong> There is no server and no account.</li>
+          <li><strong>It does not cover prerequisite programmes</strong> &mdash; cleaning schedules, pest control, water testing, training records &mdash; beyond letting you name a CCP for any of them.</li>
+        </ul>
+
+        <h2>Get it</h2>
+        <p>Flutter, Dart, MIT licence. <code>flutter pub get</code>, then <code>flutter run</code>; <code>flutter test</code> for the 143 tests, <code>flutter analyze</code> for a clean analyzer. Source, README and the full scope note on <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/haccp-plan-ccp-monitoring-logbook">GitHub</a>.</p>
+        <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> &mdash; free, open-source software for micro and small businesses in India and the Philippines.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
